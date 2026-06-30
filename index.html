@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>当"红楼"遇见AI：经典文学的数字化创生</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", "Georgia", serif;
+            color: #2c2c2c;
+            background: #faf8f5;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== Typography ===== */
+        h1, h2, h3, h4 {
+            font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+        h1 { font-size: 2.2rem; line-height: 1.4; }
+        h2 { font-size: 1.5rem; }
+        h3 { font-size: 1.15rem; }
+        p, li { font-size: 1rem; }
+
+        /* ===== Layout ===== */
+        .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== Navigation ===== */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5ddd3;
+        }
+        .nav-inner {
+            max-width: 860px; margin: 0 auto; padding: 12px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-title { font-size: 0.9rem; font-weight: 700; color: #8b4513; }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: #6b5e4f; font-size: 0.85rem;
+            transition: color 0.2s; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .nav-links a:hover { color: #8b4513; }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+            background: linear-gradient(180deg, #faf8f5 0%, #f2ece0 100%);
+            padding: 120px 24px 80px;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(139, 69, 19, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero-badge {
+            display: inline-block; padding: 6px 18px; margin-bottom: 28px;
+            font-size: 0.8rem; letter-spacing: 0.12em; color: #8b4513;
+            border: 1px solid #c9b896; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .hero h1 {
+            margin-bottom: 16px; color: #3d2b1f;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+        }
+        .hero-subtitle {
+            font-size: 1.05rem; color: #7a6a5c; margin-bottom: 36px;
+            font-style: italic; letter-spacing: 0.05em;
+        }
+        .hero-meta {
+            display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-size: 0.85rem; color: #8b7a6b;
+        }
+        .hero-meta span { display: flex; align-items: center; gap: 6px; }
+        .hero-meta .dot { width: 4px; height: 4px; background: #c9b896; border-radius: 50%; }
+
+        /* ===== Sections ===== */
+        section { padding: 80px 0; }
+        section:nth-child(even) { background: #fff; }
+        section:nth-child(odd) { background: #faf8f5; }
+        section:last-of-type { border-bottom: none; }
+
+        .section-label {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-size: 0.75rem; letter-spacing: 0.15em; color: #8b4513;
+            text-transform: uppercase; margin-bottom: 12px;
+        }
+        .section-title {
+            color: #3d2b1f; margin-bottom: 12px; padding-bottom: 16px;
+            border-bottom: 2px solid #e5ddd3; display: inline-block;
+        }
+        .section-intro { color: #6b5e4f; margin-bottom: 36px; max-width: 660px; }
+
+        /* ===== Cards ===== */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .card {
+            background: #fff; border: 1px solid #e5ddd3; padding: 28px 24px;
+            transition: box-shadow 0.3s, transform 0.2s;
+        }
+        .card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.06); transform: translateY(-2px); }
+        .card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+        .card h3 { color: #3d2b1f; margin-bottom: 8px; }
+        .card p { color: #6b5e4f; font-size: 0.9rem; }
+
+        /* ===== Timeline / Structure ===== */
+        .timeline { position: relative; padding-left: 24px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+            width: 2px; background: #e5ddd3;
+        }
+        .timeline-item { position: relative; margin-bottom: 32px; padding-left: 28px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -20px; top: 6px;
+            width: 10px; height: 10px; border-radius: 50%;
+            background: #8b4513; border: 2px solid #faf8f5;
+            box-shadow: 0 0 0 2px #8b4513;
+        }
+        .timeline-item h3 { color: #3d2b1f; margin-bottom: 4px; }
+        .timeline-desc { color: #6b5e4f; font-size: 0.9rem; }
+
+        /* ===== Highlight Box ===== */
+        .highlight-box {
+            background: #fdfaf5; border-left: 3px solid #8b4513;
+            padding: 20px 24px; margin: 24px 0;
+        }
+        .highlight-box p { color: #5a4a3a; font-size: 0.95rem; }
+
+        /* ===== Two Column ===== */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+        .challenge-box {
+            background: #fff; border: 1px solid #e5ddd3; padding: 24px;
+        }
+        .challenge-box h4 { color: #8b4513; font-size: 0.95rem; margin-bottom: 10px; }
+        .challenge-box .issue { color: #c0392b; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+        .challenge-box .solution { color: #5a4a3a; font-size: 0.88rem; }
+
+        /* ===== Quote ===== */
+        .quote {
+            text-align: center; padding: 48px 24px; font-style: italic;
+            color: #5a4a3a; font-size: 1.15rem; position: relative;
+        }
+        .quote::before { content: '"'; font-size: 4rem; color: #e5ddd3; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-family: Georgia, serif; }
+        .quote-text { position: relative; padding-top: 28px; max-width: 600px; margin: 0 auto; }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #3d2b1f; color: #c9b896; text-align: center;
+            padding: 40px 24px; font-size: 0.85rem;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        footer p + p { margin-top: 6px; }
+
+        /* ===== Scroller ===== */
+        .scroll-indicator {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            color: #b8a894; font-size: 0.75rem;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            letter-spacing: 0.08em;
+        }
+        .scroll-arrow {
+            width: 20px; height: 20px; border-right: 1.5px solid #b8a894;
+            border-bottom: 1.5px solid #b8a894; transform: rotate(45deg);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: rotate(45deg) translate(0,0); }
+            50% { transform: rotate(45deg) translate(0,6px); }
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            .two-col { grid-template-columns: 1fr; }
+            .hero-meta { flex-direction: column; gap: 10px; align-items: center; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 0.78rem; }
+            h1 { font-size: 1.5rem; }
+            section { padding: 56px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+    <div class="nav-inner">
+        <span class="nav-title">红楼 × AI</span>
+        <ul class="nav-links">
+            <li><a href="#overview">项目概述</a></li>
+            <li><a href="#objectives">教学目标</a></li>
+            <li><a href="#structure">课程架构</a></li>
+            <li><a href="#innovation">创新实践</a></li>
+            <li><a href="#results">成果反思</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">跨学科项目式学习 · 信息科技课程</div>
+        <h1>当"红楼"遇见AI<br>经典文学的数字化创生</h1>
+        <p class="hero-subtitle">以生成式人工智能为翼，让古典文学在数字时代重获新生</p>
+        <div class="hero-meta">
+            <span>🏫 华东师范大学</span>
+            <span class="dot"></span>
+            <span>👩‍🏫 授课教师：沈淑婷</span>
+            <span class="dot"></span>
+            <span>📚 初中年级 · 3课时</span>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <span>向下了解详情</span>
+        <div class="scroll-arrow"></div>
+    </div>
+</header>
+
+<!-- 一、项目概述 -->
+<section id="overview">
+    <div class="container">
+        <p class="section-label">Section 01</p>
+        <h2 class="section-title">项目概述</h2>
+        <p class="section-intro">
+            本项目是面向初中学生的跨学科项目式学习课程，以中国古典文学巅峰之作《红楼梦》为文化载体，
+            以生成式人工智能（AIGC）为技术手段，探索人工智能与人文教育深度融合的新范式。
+        </p>
+
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">📖</div>
+                <h3>文化根基</h3>
+                <p>以《红楼梦》为核心文本，围绕人物形象、诗词意境与经典场景展开创作，在数字实践中深化古典文学理解。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>技术赋能</h3>
+                <p>综合运用 DeepSeek（文本生成）、SunoAI（音乐创作）与 AI 绘画工具，实现多模态内容生产。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>项目驱动</h3>
+                <p>学生在"红楼人物数字档案"与"海棠诗社番外篇"两个项目中自主选择，以真实任务驱动学习。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>人机协同</h3>
+                <p>强调"人类是创意总监，AI 是执行团队"的协作理念，培养学生成为技术的理性驾驭者。</p>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 32px;">
+            <p><strong>核心理念：</strong>课程不是简单教授 AI 工具的使用，而是引导学生经历完整的创作流程——从文学理解到提示词设计，从多模态生成到批判性筛选与优化。在此过程中，学生完成从"技术使用者"到"创意设计者"与"项目管理者"的角色转变。</p>
+        </div>
+    </div>
+</section>
+
+<!-- 二、教学目标 -->
+<section id="objectives">
+    <div class="container">
+        <p class="section-label">Section 02</p>
+        <h2 class="section-title">教学目标与素养框架</h2>
+        <p class="section-intro">
+            课程目标依据《中小学人工智能通识教育指南》，从知识技能、过程方法、情感态度价值观三个维度展开，
+            对标计算思维、批判性思维与数字化学习与创新等核心素养。
+        </p>
+
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>知识技能层</h3>
+                <p>熟练运用文本、图像、音乐三类 AIGC 工具的核心操作流程；掌握"角色-情境-约束"及"分层 Prompt"等关键提示词工程方法，实现精准的 AI 内容生成。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔬</div>
+                <h3>过程方法层</h3>
+                <p>完整经历 Prompt 设计 → AIGC 生成 → 批判性评估 → 迭代优化的项目全流程，系统发展计算思维、设计思维、批判性思维与团队协作能力。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h3>情感态度层</h3>
+                <p>在触摸经典文学中增强文化自信；建立对 AIGC 技术的辩证认识——既不盲目崇拜也不简单排斥，形成健康理性的技术应用观。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 三、课程架构 -->
+<section id="structure">
+    <div class="container">
+        <p class="section-label">Section 03</p>
+        <h2 class="section-title">课程架构：三段递进式设计</h2>
+        <p class="section-intro">
+            课程采用"起—承—合"的结构化设计，三个课时层层递进，引导学生完成从单一模态创作到多模态整合的完整学习旅程。
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>第一课时：项目启航 · 文乐双生</h3>
+                <p class="timeline-desc">
+                    <strong>聚焦目标：</strong>AIGC 文本与音乐生成。学生体验并掌握"角色-情境-约束"式 Prompt 工程方法，
+                    使用 DeepSeek 创作判词 / 咏物诗词，使用 SunoAI 生成角色主题曲或场景配乐。
+                    本课时完成项目选题与文本 / 音乐素材的初步积累。
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h3>第二课时：AI 艺术总监</h3>
+                <p class="timeline-desc">
+                    <strong>聚焦目标：</strong>AIGC 图像生成与视觉优化。学生学习"分层 Prompt"方法（构图→主体→氛围→细节→技术指令），
+                    使用 AI 绘画工具为项目生成人物肖像、场景插图。通过"质检清单"系统性地审核
+                    AI 图像的形体结构、光影逻辑与文化细节，并进行 Prompt 迭代优化。
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h3>第三课时：成果展示 · 红楼发布会</h3>
+                <p class="timeline-desc">
+                    <strong>聚焦目标：</strong>多模态整合与反思。各小组将文本、音乐、图像三模态素材整合为完整的汇报 PPT，
+                    在"海棠红楼发布会"情境中进行公开展示与答辩。通过同伴互评与教师总结，
+                    学生对 AIGC 的应用方式、能力边界及其与人类智慧的关系进行深度反思。
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 四、创新实践 -->
+<section id="innovation">
+    <div class="container">
+        <p class="section-label">Section 04</p>
+        <h2 class="section-title">教学重难点突破策略</h2>
+        <p class="section-intro">
+            项目在实施过程中面临两大核心挑战：如何使学生将抽象的文学感受转化为精确的机器指令，
+            以及如何培养学生对 AI 产出的批判性审核意识。以下是针对性的突破策略。
+        </p>
+
+        <div class="two-col">
+            <div class="challenge-box">
+                <h4>🔑 教学重点突破</h4>
+                <p class="issue">挑战：精准 Prompt 工程与多模态协同</p>
+                <p class="solution" style="margin-top: 10px;">
+                    <strong>策略一：搭建思维支架。</strong>为学生提供结构化的 Prompt 框架——文本生成采用
+                    "角色-情境-约束"三板斧，图像生成采用"构图-主体-氛围-细节-技术指令"分层法。
+                </p>
+                <p class="solution" style="margin-top: 8px;">
+                    <strong>策略二："艺术总监"角色扮演。</strong>在第二课时赋予学生"AI 艺术总监"身份，
+                    引入"质检清单"工具，培养学生系统性审核 AI 输出的能力。
+                </p>
+                <p class="solution" style="margin-top: 8px;">
+                    <strong>策略三：协同创作流程。</strong>遵循"先文后画"的创作顺序——先确定文本与音乐的风格基调，
+                    再据此生成匹配的视觉画面，确保多模态作品的情境统一。
+                </p>
+            </div>
+
+            <div class="challenge-box">
+                <h4>🔓 教学难点突破</h4>
+                <p class="issue">挑战：从抽象审美到具体指令的语言转译</p>
+                <p class="solution" style="margin-top: 10px;">
+                    <strong>策略一：对比式案例教学。</strong>同时展示"模糊指令"与"精准 Prompt"的生成结果，
+                    如"泛泛之作"与"神形兼备"的判词对比，让学生直观感受差异。
+                </p>
+                <p class="solution" style="margin-top: 8px;">
+                    <strong>策略二：构建语义场。</strong>引导学生为特定情感（如黛玉之"幽怨"）建立词汇网络
+                    （"寒塘""孤灯""竹影"等意象），并将这些词汇作为约束条件写入 Prompt。
+                </p>
+                <p class="solution" style="margin-top: 8px;">
+                    <strong>策略三："考古式"探究。</strong>当 AI 出现时代错位（如生成现代服饰）时，
+                    不直接告知答案，而是引导学生通过查阅资料自主发现问题并修正。
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 五、成果与反思 -->
+<section id="results">
+    <div class="container">
+        <p class="section-label">Section 05</p>
+        <h2 class="section-title">项目成效与反思展望</h2>
+
+        <h3 style="color: #3d2b1f; margin: 28px 0 14px;">主要成效</h3>
+        <div class="card-grid">
+            <div class="card">
+                <h3>计算思维</h3>
+                <p>学生掌握了"分解问题 → 模式识别 → 抽象化 → 算法设计"的思维模式，并能应用于 Prompt 工程实践。</p>
+            </div>
+            <div class="card">
+                <h3>跨媒介素养</h3>
+                <p>学生能够以文本（诗歌）为信息源，通过图像与音乐进行跨媒介表达与增强，完成创作者到设计师的转变。</p>
+            </div>
+            <div class="card">
+                <h3>批判性思维</h3>
+                <p>从对 AI 的盲目崇拜，转变为理性、审慎的工具使用者，具备了信息时代必备的"事实核查"能力。</p>
+            </div>
+            <div class="card">
+                <h3>文化自信</h3>
+                <p>通过为《红楼梦》人物创作当代数字档案，学生在技术实践中实现了与传统文化的深度情感连接。</p>
+            </div>
+        </div>
+
+        <h3 style="color: #3d2b1f; margin: 40px 0 14px;">反思与展望</h3>
+        <div class="highlight-box">
+            <p><strong>现存挑战：</strong>① AIGC 生成耗时较长，3 课时的安排对深度创作稍显紧凑；
+            ② 在线工具的稳定性受网络环境影响，需准备备用方案；
+            ③ 团队协作中的个体贡献评价机制有待进一步精细化。</p>
+            <p style="margin-top: 12px;"><strong>优化方向：</strong>未来可将基础操作部分前置为课前预习任务，课堂教学重点聚焦于
+            Prompt 优化与作品打磨；建立班级共享"Prompt 词库"与"常见问题库"，提升学习效率；完善小组分工与互评机制，确保评价的全面性与公平性。</p>
+        </div>
+
+        <!-- Closing Quote -->
+        <div class="quote">
+            <p class="quote-text">
+                AI 时代教育的核心使命，不是传授知识，而是点燃文化星火，<br>
+                培育驾驭技术的智慧与胆识。<br>
+                未来的课堂，将是教师作为"首席架构师"与"引导者"，<br>
+                与学生在未知之境共同探险的旅程。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>当"红楼"遇见AI：经典文学的数字化创生</p>
+    <p>华东师范大学 · 信息科技跨学科项目式学习课程</p>
+    <p style="margin-top: 12px; font-size: 0.78rem; color: #a89078;">
+        © 2025 课程设计：沈淑婷 &nbsp;|&nbsp; 指导教师：沈淑婷
+    </p>
+</footer>
+
+</body>
+</html>
